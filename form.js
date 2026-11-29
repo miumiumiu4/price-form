@@ -16,7 +16,11 @@
   sel($("media"), C.MEDIA || ["共通"]); $("from").value = today();
   if (!C.GAS_URL) $("demo").hidden = false;
   if (C.GAS_URL && !(LINK.c && LINK.t)) { $("f").hidden = true; $("intro").insertAdjacentHTML("beforeend", "<p class='err'>会社から届いたリンクから開いてください。</p>"); }
-  if (LINK.c && C.GAS_URL && LINK.t) postJson(C.GAS_URL, { action: "company", co: LINK.c, t: LINK.t }).then(j => { if (j && j.ok) $("brand").textContent = j.name + "　料金表の入力"; }).catch(() => {});
+  // 開いたらすぐ合言葉を確かめる。期限切れ・違うリンクなら、入力欄を出さない（2026-11-29 点検：合言葉の期限）
+  if (LINK.c && C.GAS_URL && LINK.t) postJson(C.GAS_URL, { action: "company", co: LINK.c, t: LINK.t }).then(j => {
+    if (j && j.ok) { $("brand").textContent = j.name + "　料金表の入力"; return; }
+    if (j && j.ok === false) { $("f").hidden = true; const p = document.createElement("p"); p.className = "err"; p.textContent = j.message || "リンクが正しくありません。"; $("intro").appendChild(p); try { sessionStorage.removeItem(KEY); } catch (e) { /* なし */ } }
+  }).catch(() => {});
 
   // 項目の一覧：prices.json（本部の標準の項目）を並べる。単価は空欄（会社が自分の金額を入れる）。標準の金額は、目安として小さく出す
   const addRow = (code, label, hint) => {
