@@ -11,9 +11,9 @@
 
 ## `prices.json` の出どころ
 - 料金の「正」は、非公開リポジトリ arigatou の `apps/company/src/PurePublic.gs` の `PRICE_TABLE`（と同じファイルのオプション・3点セット・決まりの文）です。
-- `prices.json` は、arigatou の `sites/honbu/tools/sync-prices.mjs` が `PurePublic.gs` から作ったものを、そのまま写しています。本部サイトの `sites/honbu/data/prices.json` と同じものです。
+- `prices.json` は、arigatou の `sites/honbu/tools/sync-prices.mjs` が `PurePublic.gs` から作ったものを、そのまま写しています（本部サイトの `sites/honbu/data/prices.json` と同じ作り方）。
 - ファイルの中の `_note` にある `gas/company/PurePublic.gs` は、Mac の古い置き場所の書き方です。今は arigatou の `apps/company/src/PurePublic.gs` を指します。
-- 2026-11-29 の点検時点で、料金の数字（`items`・`options`・`set3`）は `PurePublic.gs` と一致。違うのは決まりの文（`policy`）の「（仮）」の付き方だけです（決まりの文は別の場で決めている途中のため、この README では直していません）。
+- 2026-11-29 の点検時点で、料金の数字（`items`・`options`・`set3` など）は今の `PurePublic.gs` と一致。違うのは決まりの文（`policy`）だけで、このリポジトリの方に古い「（仮）」の印が残っています（本部サイトの `prices.json` は今の文）。決まりの文は別の場で決めている途中のため、ここでは作り直していません。
 
 ## 料金を変える時の手順
 1. arigatou で `apps/company/src/PurePublic.gs` の `PRICE_TABLE`（と `PRICE_UPDATED` の日付）を直す PR を出す。同じファイルのコメントにあるとおり、本部サイトの `ai/ai-info.md`・`ai/schema.jsonld` の数字もそろえる。
